@@ -45,6 +45,7 @@ def main():
     p.add_argument("--ncores", type=int, default=20)
     p.add_argument("--lanes", type=int, default=6, help="jobs running at the same time in submit_lanes.sh")
     p.add_argument("--ids", type=int, nargs="+")
+    p.add_argument("--jobname", default=None, help="SLURM job-name prefix (default: from the input names, e.g. Ih, VI)")
     a = p.parse_args()
 
     rows = list(csv.DictReader(open(os.path.join(a.jobs, "jobs.csv"))))
@@ -86,7 +87,8 @@ def main():
         tmpl = re.sub(r"# (run only if|optimised geometry).*?\n(?=\s*runmpi)", "", tmpl, flags=re.S)
         tmp = os.path.join(d, ".tmpl")
         open(tmp, "w").write(tmpl)
-        s = make_sjob(tmp, f"Ih{cid}_{a.suffix}", nname, a.ncores, pre)
+        jn = a.jobname or name.split("_")[0].upper()
+        s = make_sjob(tmp, f"{jn}{cid}_{a.suffix}", nname, a.ncores, pre)
         os.remove(tmp)
         open(os.path.join(d, nname + ".sjob"), "w").write(s)
         done.append((cid, r["directory"], nname, r["space_group"], r["multiplicity"], len(sub)))
