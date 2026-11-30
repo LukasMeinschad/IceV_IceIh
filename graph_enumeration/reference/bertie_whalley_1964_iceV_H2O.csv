@@ -1,0 +1,12 @@
+# J.E. Bertie, E. Whalley, J. Chem. Phys. 40, 1646 (1964), Table III: IR of H2O ice V (isopentane mull, ~100 K)
+# label = intensity class + assignment from the paper
+wavenumber,intensity,assignment
+3440,sh,nu_OH
+3250,s,nu_OH
+2210,w,3nu_R / nu_2+nu_R
+1740,sh,nu_2
+1680,m,nu_2
+825,sh,nu_R
+730,s,nu_R
+650,sh,nu_R
+480,sh,nu_R
