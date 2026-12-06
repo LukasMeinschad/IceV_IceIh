@@ -125,7 +125,7 @@ def main():
     tb = fig.add_subplot(gs[1, :])
     tb.axis("off")
     t = tb.table(cellText=rows, colLabels=["band max. (cm$^{-1}$)", "Ih exp", "Ih calc", "V exp",
-                                           "V calc" if a.v_label == "ice V" else "XIII calc", "VI exp", "VI calc"],
+                                           "XIII calc" if "XIII" in a.v_label else "V calc", "VI exp", "VI calc"],
                  loc="center", cellLoc="center")
     t.auto_set_font_size(False)
     t.set_fontsize(10.5)
