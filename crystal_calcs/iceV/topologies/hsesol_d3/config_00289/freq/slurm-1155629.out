@@ -26,3 +26,4 @@ copying input file on each node
 external geometry input from /media/storage_5/lme/IceV_IceIh/crystal_calcs/iceV/topologies/hsesol_d3/config_00289/freq/v_c00289.gui
 external geometry input saved in /media/storage_5/lme/IceV_IceIh/crystal_calcs/iceV/topologies/hsesol_d3/config_00289/freq/v_c00289_inp.gui
 Pcrystal job running in /scratch/lme/tmp_p256493_lme on each node ...
+slurmstepd-rune05: error: *** JOB 1155629 ON rune05 CANCELLED AT 2026-12-08T15:56:17 ***
