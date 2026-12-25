@@ -29,6 +29,11 @@ def bmax(y, lo, hi):
     return GRID[s][np.argmax(y[s])]
 
 
+def centre(y, lo, hi):
+    s = (GRID >= lo) & (GRID <= hi)
+    return (GRID[s] * y[s]).sum() / y[s].sum()
+
+
 def exp_curves():
     """per phase: list of (x, y, dashed) segments, normalised (0 at the minimum, 1 at the stretch maximum)"""
     out = {}
@@ -91,7 +96,11 @@ def main():
     ex = exp_curves()
     rows = []
     for n, (lo, hi) in REG.items():
-        rows.append([n] + sum([[f"{EXP[ph][n]}", f"{bmax(calc[ph][0], lo, hi):.0f}"] for ph in ("Ih", "V", "VI")], []))
+        # bend: intensity-weighted centre (the calculated bend bands have several sub-peaks of similar
+        # height, so a maximum would pick one of them at random); stretch, librations: maxima
+        f = centre if n == "bend" else bmax
+        rows.append([n + (" (centre)" if n == "bend" else "")] +
+                    sum([[f"{EXP[ph][n]}", f"{f(calc[ph][0], lo, hi):.0f}"] for ph in ("Ih", "V", "VI")], []))
     for r in rows:
         print(r)
 
